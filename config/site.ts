@@ -6,6 +6,9 @@ export const siteConfig = {
     { title: "Our Roadmap", href: "/roadmap" },
     { title: "About", href: "/about" },
   ],
-  footerNav: [{ title: "License", href: "/license" }],
+  footerNav: [
+    { title: "Privacy", href: "/privacy" },
+    { title: "License", href: "/license" },
+  ],
   contactHref: "/contact",
 } as const

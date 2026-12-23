@@ -1,6 +1,6 @@
 "use client"
 
-import { useId } from "react"
+import { useId, type ReactNode } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react"
@@ -17,7 +17,7 @@ import {
   type WaitlistSignup,
 } from "@/lib/validation/waitlist"
 
-export function WaitlistForm() {
+export function WaitlistForm({ notice }: { notice?: ReactNode }) {
   const id = useId()
   const form = useForm<WaitlistInput, unknown, WaitlistSignup>({
     resolver: zodResolver(waitlistSchema),
@@ -119,6 +119,8 @@ export function WaitlistForm() {
           </p>
         </div>
       )}
+
+      {notice}
 
       <span aria-live="polite" className="sr-only">
         {pending ? "Joining the waitlist" : ""}

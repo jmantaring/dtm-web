@@ -3,11 +3,13 @@ import Link from "next/link"
 
 import { siteConfig } from "@/config/site"
 import { Badge } from "@/components/ui/badge"
+import { PrivacyNotice } from "@/components/legal/privacy-notice"
 import { ContactForm } from "@/components/marketing/contact-form"
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description: `Get in touch with ${siteConfig.name}. Send us a message and we'll get back to you.`,
+  alternates: { canonical: "/contact" },
 }
 
 export default function ContactPage() {
@@ -45,7 +47,13 @@ export default function ContactPage() {
       </div>
 
       <div className="w-full">
-        <ContactForm />
+        <ContactForm
+          notice={
+            <PrivacyNotice section="messages" linkText="How we handle messages (privacy)">
+              We use your details to reply to you.
+            </PrivacyNotice>
+          }
+        />
       </div>
     </section>
   )

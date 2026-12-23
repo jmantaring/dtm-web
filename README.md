@@ -155,6 +155,8 @@ app/
     about/page.tsx      /about
     contact/page.tsx    /contact
     license/page.tsx    /license (Website Usage License)
+    privacy/page.tsx    /privacy (Privacy Policy, a draft for now: see "Privacy policy")
+    privacy/privacy-sections.tsx  The policy text
   api/                  Route handlers (mocked backend, see "API (mocked)")
     contact/route.ts    POST /api/contact
     waitlist/route.ts   POST /api/waitlist
@@ -164,12 +166,14 @@ assets/
 components/
   ui/                   shadcn/ui components, managed by the CLI (avoid hand-editing)
   brand/                Logo component
-  layout/               Site chrome: SiteShell, header, mobile nav, theme toggle, footer
-  legal/                Legal-page helpers (e.g. sticky table of contents)
+  layout/               Parts shared by any page: SiteShell, header, mobile nav, theme toggle, footer, table of contents
+  legal/                Shared parts of the legal pages (License and Privacy)
   marketing/            Components used by marketing pages
   providers/            Client-side context providers
+docs/                   Plans and research (drafts, not part of the site)
 config/
   site.ts               Site name, description, header and footer links
+  legal.ts              Facts shown on the privacy policy, and which ones still need approval
 hooks/                  Custom React hooks (incl. TanStack Query mutations)
 lib/                    Utilities (e.g. `cn`)
   api/                  API types, server helpers, fetch client
@@ -179,6 +183,30 @@ lib/                    Utilities (e.g. `cn`)
 
 - To add a page, create `app/(marketing)/<name>/page.tsx`. To add it to the header, add an entry to `mainNav` in `config/site.ts`.
 - For a section that needs a different shell (e.g. a dashboard), create another route group such as `app/(app)/` with its own `layout.tsx`.
+
+## Privacy policy
+
+`/privacy` is a **draft**. It's deployed with the site, so anyone with the link can open it, but:
+
+- a banner that stays on screen says it isn't in effect yet, and missing or unapproved values are marked
+- the banner and marks appear on that page only. The footer, the forms and the License page link to it as normal
+- search engines are asked not to index it
+
+Where things are:
+
+- `config/legal.ts` holds every fact on the page: company details, vendors and time limits. Edit them there, not in the text.
+- `app/(marketing)/privacy/privacy-sections.tsx` holds the text.
+- `components/legal/` holds the parts shared with the License page. The table of contents is in `components/layout/table-of-contents.tsx`, so any long page can use it. Sections have no numbers, so refer to one by name and link to its id.
+
+The text already covers features that haven't launched, such as the app, accounts and payments.
+
+To publish it:
+
+1. Replace each `null` in `config/legal.ts` with a real value. The comment above each field says what it's for.
+2. Approve the suggested values: delete a line from `unconfirmed` once someone has confirmed it. The mark on the page goes away.
+3. Remove the text about any feature that hasn't launched yet.
+4. Finish the checklist in `docs/PRIVACY-PAGE.draft.md`. It covers promises that code can't check, such as deleting old data on time.
+5. In `app/(marketing)/privacy/page.tsx`, remove the draft banner, "(draft)" from the title, and `robots`.
 
 ## UI components (shadcn/ui)
 

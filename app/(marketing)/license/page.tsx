@@ -1,16 +1,17 @@
 import type { Metadata } from "next"
-import type { ReactNode } from "react"
 import Link from "next/link"
-import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react/ssr"
 
 import { siteConfig } from "@/config/site"
-import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
-import { LegalToc } from "@/components/legal/legal-toc"
+import { LegalCta } from "@/components/legal/legal-cta"
+import { LegalHero } from "@/components/legal/legal-hero"
+import { LegalSections, type LegalSection } from "@/components/legal/legal-sections"
+import { LegalSummary } from "@/components/legal/legal-summary"
 
 export const metadata: Metadata = {
   title: "Website Usage License",
   description: `What you can and can't do when visiting the ${siteConfig.name} website.`,
+  alternates: { canonical: "/license" },
 }
 
 /** Bump this whenever the terms below change. */
@@ -31,24 +32,9 @@ const youCant = [
   "Try to break, overload or misuse the site",
 ]
 
-const contactLink = (
-  <Link href={siteConfig.contactHref} className="text-foreground underline underline-offset-4">
-    contact page
-  </Link>
-)
+const contactLink = <Link href={siteConfig.contactHref}>contact page</Link>
 
-type Section = {
-  id: string
-  /** Short label for the table of contents. */
-  nav: string
-  /** Question-style heading, phrased the way visitors would ask it. */
-  title: string
-  /** One-line plain-language summary shown before the full text. */
-  summary: string
-  body: ReactNode
-}
-
-const sections: Section[] = [
+const sections: LegalSection[] = [
   {
     id: "scope",
     nav: "What this covers",
@@ -66,8 +52,8 @@ const sections: Section[] = [
           apply to those products instead.
         </p>
         <p>
-          By using the site you <strong className="text-foreground">accept this license</strong>.
-          If you don&apos;t agree with it, please don&apos;t use the site.
+          By using the site you <strong>accept this license</strong>. If you don&apos;t agree with
+          it, please don&apos;t use the site.
         </p>
       </>
     ),
@@ -80,9 +66,8 @@ const sections: Section[] = [
     body: (
       <>
         <p>
-          We give you a <strong className="text-foreground">limited, non-exclusive, non-transferable
-          and revocable</strong> license to use the site for personal, non-commercial purposes. Under
-          this license you may:
+          We give you a <strong>limited, non-exclusive, non-transferable and revocable</strong>{" "}
+          license to use the site for personal, non-commercial purposes. Under this license you may:
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>view and read the site in a web browser;</li>
@@ -155,9 +140,12 @@ const sections: Section[] = [
           share what you submit. We use it to reply to you and to run the waitlist.
         </p>
         <p>
-          Please <strong className="text-foreground">don&apos;t send confidential information</strong>{" "}
-          through the site. If you share ideas or feedback, we may use them without any obligation to
-          you.
+          Please <strong>don&apos;t send confidential information</strong> through the site. If you
+          share ideas or feedback, we may use them without any obligation to you.
+        </p>
+        <p>
+          Our <Link href="/privacy">privacy policy</Link> explains what we collect and how long we
+          keep it.
         </p>
       </>
     ),
@@ -187,9 +175,9 @@ const sections: Section[] = [
           accurate, but we don&apos;t promise that it is complete, current or error-free.
         </p>
         <p>
-          The site is provided <strong className="text-foreground">&quot;as is&quot; and &quot;as
-          available&quot;</strong>. We may change, suspend or remove any part of it at any time, and
-          we don&apos;t guarantee that it will always be available.
+          The site is provided <strong>&quot;as is&quot; and &quot;as available&quot;</strong>. We
+          may change, suspend or remove any part of it at any time, and we don&apos;t guarantee that
+          it will always be available.
         </p>
       </>
     ),
@@ -221,7 +209,8 @@ const sections: Section[] = [
     body: (
       <p>
         We may suspend or end your access to the site if you break this license. If that happens,
-        sections 4 (ownership), 7 (accuracy) and 8 (liability) continue to apply.
+        the sections on <a href="#ownership">ownership</a>, <a href="#accuracy">accuracy</a> and{" "}
+        <a href="#liability">liability</a> continue to apply.
       </p>
     ),
   },
@@ -265,138 +254,35 @@ const sections: Section[] = [
   },
 ]
 
-const tocItems = sections.map(({ id, nav }) => ({ id, title: nav }))
-
 export default function LicensePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-        <Badge variant="outline" className="h-6 px-3 uppercase">
-          Legal
-        </Badge>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          Website Usage License
-        </h1>
-        <p className="max-w-2xl text-sm text-balance text-muted-foreground sm:text-base">
-          The rules for visiting and using the {siteConfig.name} website, in plain language first.
-        </p>
-        <p className="text-xs uppercase text-muted-foreground">
-          Last updated <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time>
-        </p>
+      <LegalHero
+        title="Website Usage License"
+        description={`The rules for visiting and using the ${siteConfig.name} website, in plain language first.`}
+        date={
+          <>
+            Last updated <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time>
+          </>
+        }
+      >
+        <LegalSummary
+          yes={{ title: "You can", items: youCan }}
+          no={{ title: "You can't", items: youCant }}
+          footnote="This summary is for convenience. The sections below are the actual terms."
+        />
+      </LegalHero>
 
-        {/* The short version */}
-        <div className="mt-2 flex max-w-3xl flex-col border bg-muted/40">
-          <h2 className="border-b px-5 py-3 text-sm font-semibold">The short version</h2>
-          <div className="grid sm:grid-cols-2">
-            <div className="flex flex-col gap-3 border-b p-5 sm:border-r sm:border-b-0">
-              <p className="text-xs uppercase text-muted-foreground">You can</p>
-              <ul className="flex flex-col gap-2 text-sm">
-                {youCan.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <CheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-3 p-5">
-              <p className="text-xs uppercase text-muted-foreground">You can&apos;t</p>
-              <ul className="flex flex-col gap-2 text-sm">
-                {youCant.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <XIcon className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="border-t px-5 py-3 text-xs text-muted-foreground">
-            This summary is for convenience. The sections below are the actual terms.
-          </p>
-        </div>
-      </section>
+      <LegalSections sections={sections} />
 
-      {/* Full terms */}
-      <section className="border-t">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[14rem_1fr] md:gap-12">
-          <aside className="hidden md:block">
-            <LegalToc items={tocItems} />
-          </aside>
-
-          <div className="flex min-w-0 flex-col gap-12">
-            {/* Mobile table of contents: native disclosure, works without JS */}
-            <details className="group border md:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-xs uppercase text-muted-foreground [&::-webkit-details-marker]:hidden">
-                On this page
-                <CaretDownIcon className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-              </summary>
-              <ol className="flex flex-col border-t px-4 py-2">
-                {tocItems.map((item, index) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="flex gap-2 py-1.5 text-sm text-muted-foreground hover:text-foreground"
-                    >
-                      <span className="tabular-nums">{index + 1}.</span>
-                      {item.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-
-            {sections.map((section, index) => (
-              <section
-                key={section.id}
-                id={section.id}
-                aria-labelledby={`${section.id}-heading`}
-                className="flex scroll-mt-24 flex-col gap-3"
-              >
-                <h2
-                  id={`${section.id}-heading`}
-                  className="text-xl font-semibold tracking-tight sm:text-2xl"
-                >
-                  <a href={`#${section.id}`} className="group/anchor inline-flex gap-2">
-                    <span className="text-muted-foreground tabular-nums">{index + 1}.</span>
-                    <span>{section.title}</span>
-                    <span
-                      aria-hidden
-                      className="text-muted-foreground opacity-0 transition-opacity group-hover/anchor:opacity-100 group-focus-visible/anchor:opacity-100"
-                    >
-                      #
-                    </span>
-                  </a>
-                </h2>
-                <p className="max-w-[68ch] border-l-2 pl-3 text-sm text-foreground sm:text-base">
-                  <strong>In short:</strong> {section.summary}
-                </p>
-                <div className="flex max-w-[68ch] flex-col gap-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {section.body}
-                </div>
-              </section>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Call to action */}
-      <section className="border-t bg-muted/40">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex max-w-xl flex-col gap-2">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Questions about this license?
-            </h2>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              Ask us, or request permission for a use it doesn&apos;t cover.
-            </p>
-          </div>
-          <Link href={siteConfig.contactHref} className={buttonVariants({ size: "lg" })}>
-            Contact us
-          </Link>
-        </div>
-      </section>
+      <LegalCta
+        title="Questions about this license?"
+        description="Ask us, or request permission for a use it doesn't cover."
+      >
+        <Link href={siteConfig.contactHref} className={buttonVariants({ size: "lg" })}>
+          Contact us
+        </Link>
+      </LegalCta>
     </>
   )
 }

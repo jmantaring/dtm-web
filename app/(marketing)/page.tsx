@@ -7,6 +7,7 @@ import { product } from "@/config/product"
 import { getCurrentPhase, roadmap } from "@/config/roadmap"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+import { PrivacyNotice } from "@/components/legal/privacy-notice"
 import { WaitlistForm } from "@/components/marketing/waitlist-form"
 
 export const metadata: Metadata = {
@@ -33,7 +34,13 @@ export default function HomePage() {
           <p className="max-w-xl text-sm text-balance text-muted-foreground sm:text-base">
             {product.description}
           </p>
-          <WaitlistForm />
+          <WaitlistForm
+            notice={
+              <PrivacyNotice section="waitlist" linkText="How we use your email (privacy)">
+                We&apos;ll email you about early access and product updates. Unsubscribe anytime.
+              </PrivacyNotice>
+            }
+          />
           <p className="text-xs uppercase text-muted-foreground">Early access spots are limited.</p>
         </div>
 

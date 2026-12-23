@@ -146,3 +146,23 @@ body {
     }
   }
 }
+
+/* Print in black on white, whatever theme is on screen. */
+@media print {
+  :root,
+  .dark {
+    --background: white;
+    --foreground: black;
+    --muted: white;
+    --muted-foreground: oklch(0.35 0 0);
+    --card: white;
+    --card-foreground: black;
+    --border: oklch(0.7 0 0);
+    color-scheme: light !important;
+  }
+  /* Cards draw their edge with a shadow, which printers can drop. */
+  [data-slot="card"] {
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+}

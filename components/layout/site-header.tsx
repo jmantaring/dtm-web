@@ -24,7 +24,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full border-b bg-background transition-all",
+        "sticky top-0 z-40 w-full border-b bg-background transition-all print:hidden",
         scrolled && "bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/60"
       )}
     >

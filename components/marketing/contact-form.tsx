@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef } from "react"
+import { useEffect, useId, useRef, type ReactNode } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CheckCircleIcon, CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react"
@@ -22,7 +22,7 @@ import {
 const DEFAULT_VALUES: ContactInput = { name: "", email: "", subject: "", message: "" }
 const FIELDS = ["name", "email", "subject", "message"] as const
 
-export function ContactForm() {
+export function ContactForm({ notice }: { notice?: ReactNode }) {
   const id = useId()
   const successRef = useRef<HTMLHeadingElement>(null)
   const errorRef = useRef<HTMLDivElement>(null)
@@ -218,6 +218,8 @@ export function ContactForm() {
           </div>
         </div>
       )}
+
+      {notice}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={pending} className="h-10 px-6 uppercase sm:w-auto">

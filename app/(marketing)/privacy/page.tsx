@@ -7,7 +7,7 @@ import { PageCta } from "@/components/layout/page-cta"
 import { PageHero } from "@/components/layout/page-hero"
 import { LegalSections } from "@/components/legal/legal-sections"
 import { LegalSummary } from "@/components/legal/legal-summary"
-import { LegalValue, PrivacyDraftBanner } from "@/components/legal/legal-value"
+import { LegalDraftBanner, LegalValue } from "@/components/legal/legal-value"
 import { PrintButton } from "@/components/legal/print-button"
 
 import { privacySections } from "./privacy-sections"
@@ -46,7 +46,7 @@ const requestLink = (
 export default function PrivacyPage() {
   return (
     <>
-      <PrivacyDraftBanner />
+      <LegalDraftBanner />
 
       <PageHero
         label="Legal"

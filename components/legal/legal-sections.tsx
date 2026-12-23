@@ -1,6 +1,8 @@
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
 import {
   TableOfContents,
   TableOfContentsMenu,
@@ -16,6 +18,8 @@ export type LegalSection = {
   title: string
   /** One-line plain-language summary shown before the full text. */
   summary: ReactNode
+  /** Why this section isn't settled yet. Shows a "Draft" note with this reason. */
+  draft?: string
   /** Tables or cards, shown at full width before the text. */
   data?: ReactNode
   /** Plain HTML: links, bold text and h3 headings are styled here, not where they're written. */
@@ -71,6 +75,20 @@ export function LegalSections({ sections }: { sections: readonly LegalSection[] 
               <p className="max-w-[68ch] border-l-2 pl-3 text-sm text-foreground sm:text-base">
                 <strong>In short:</strong> {section.summary}
               </p>
+              {section.draft && (
+                // Same text size as the body, so that 68ch gives the same width.
+                <Alert
+                  role="note"
+                  className="max-w-[68ch] gap-2 border-dashed border-primary p-4 text-sm sm:text-base"
+                >
+                  <AlertTitle>
+                    <Badge>Draft</Badge>
+                  </AlertTitle>
+                  <AlertDescription className="text-sm text-pretty">
+                    {section.draft}
+                  </AlertDescription>
+                </Alert>
+              )}
               {section.data && (
                 <div className={cn("flex flex-col gap-6 py-3", inlineText)}>{section.data}</div>
               )}

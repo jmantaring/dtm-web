@@ -48,8 +48,9 @@ const sections: LegalSection[] = [
           &quot;site&quot;). &quot;We&quot;, &quot;us&quot; and &quot;our&quot; mean {siteConfig.name}.
         </p>
         <p>
-          It covers this website only. Our products and services may have their own terms, which
-          apply to those products instead.
+          It covers this website only. Our products and services may have their own terms, such as
+          the <Link href="/terms">Terms of Service</Link> for Conversation Cue, which apply to those
+          products instead.
         </p>
         <p>
           By using the site you <strong>accept this license</strong>. If you don&apos;t agree with

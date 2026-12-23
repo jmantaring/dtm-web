@@ -157,6 +157,8 @@ app/
     license/page.tsx    /license (Website Usage License)
     privacy/page.tsx    /privacy (Privacy Policy, a draft for now: see "Privacy policy")
     privacy/privacy-sections.tsx  The policy text
+    terms/page.tsx      /terms (Terms of Service, a draft for now: see "Terms of Service")
+    terms/terms-sections.tsx  The text of the Terms
   api/                  Route handlers (mocked backend, see "API (mocked)")
     contact/route.ts    POST /api/contact
     waitlist/route.ts   POST /api/waitlist
@@ -167,12 +169,13 @@ components/
   ui/                   shadcn/ui components, managed by the CLI (avoid hand-editing)
   brand/                Logo component
   layout/               Parts shared by any page: SiteShell, header, mobile nav, theme toggle, footer, page hero, closing band, table of contents
-  legal/                Shared parts of the legal pages (License and Privacy)
+  legal/                Shared parts of the legal pages (License, Privacy and Terms)
   marketing/            Components used by marketing pages
   providers/            Client-side context providers
 config/
   site.ts               Site name, description, header and footer links
-  legal.ts              Facts shown on the privacy policy, and which ones still need approval
+  legal.ts              Company details, vendors and time limits for the legal pages, and which ones still need approval
+  terms.ts              Values for the Terms (refunds, notices, liability, disputes), and which ones are undecided
 hooks/                  Custom React hooks (incl. TanStack Query mutations)
 lib/                    Utilities (e.g. `cn`)
   api/                  API types, server helpers, fetch client
@@ -188,7 +191,7 @@ lib/                    Utilities (e.g. `cn`)
 `/privacy` is a **draft**. It's deployed with the site, so anyone with the link can open it, but:
 
 - a banner that stays on screen says it isn't in effect yet, and missing or unapproved values are marked
-- the banner and marks appear on that page only. The footer, the forms and the License page link to it as normal
+- the banner and marks appear only on the draft pages. The footer, the forms and the License page link to it as normal
 - search engines are asked not to index it
 
 Where things are:
@@ -206,6 +209,23 @@ To publish it:
 3. Remove the text about any feature that hasn't launched yet.
 4. Check the promises that code can't, such as deleting old data on time and reading the privacy inbox, and have a lawyer review the wording.
 5. In `app/(marketing)/privacy/page.tsx`, remove the draft banner, "(draft)" from the title, and `robots`.
+
+## Terms of Service
+
+`/terms` is also a **draft**, marked and hidden from search engines in the same way. It covers Conversation Cue, accounts and subscriptions, and checkout will link to it later. The License page covers the website.
+
+- `config/terms.ts` holds its values, such as the refund window, notice periods and liability cap. The company name, address and vendors come from `config/legal.ts`. Plan prices don't belong in either.
+- `app/(marketing)/terms/terms-sections.tsx` holds the text.
+- `termsDrafts` in `config/terms.ts` lists the sections that aren't decided yet. The page shows a "Draft" label with the reason, and **the reasons are public**.
+
+To publish it:
+
+1. Replace each `null` in `config/terms.ts`, and `company.mailingAddress` in `config/legal.ts`.
+2. Approve the suggested values: delete a line from `unconfirmedTerms` once someone has confirmed it.
+3. Set `disputes.method` to `"courts"` or `"arbitration"`. The page then shows only that option.
+4. Decide where the subscription is sold, update the text if needed, and delete `purchases` from `termsDrafts`.
+5. Check the promises that code can't, such as reading the support inbox and sending refunds on time, and have a lawyer review the wording.
+6. In `app/(marketing)/terms/page.tsx`, remove the draft banner, "(draft)" from the title, and `robots`.
 
 ## UI components (shadcn/ui)
 

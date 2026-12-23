@@ -12,7 +12,10 @@ export const legal = {
   company: {
     /** Registered company name, including any "LLC" or "Inc." */
     legalName: "Digital Think Media",
-    /** Postal address for privacy mail, on one line. A street address or a registered PO box. */
+    /**
+     * Postal address, on one line. Use the street address the business is run from, not a PO box: a
+     * California law on internet sellers asks for it before a customer pays.
+     */
     mailingAddress: null,
   },
 

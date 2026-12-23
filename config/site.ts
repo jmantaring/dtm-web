@@ -8,6 +8,7 @@ export const siteConfig = {
   ],
   footerNav: [
     { title: "Privacy", href: "/privacy" },
+    { title: "Terms", href: "/terms" },
     { title: "License", href: "/license" },
   ],
   contactHref: "/contact",

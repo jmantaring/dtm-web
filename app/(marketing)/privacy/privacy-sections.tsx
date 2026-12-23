@@ -1,12 +1,11 @@
 import { requestDeadlines } from "@/config/legal"
 import { product } from "@/config/product"
 import { siteConfig } from "@/config/site"
-import { legalText } from "@/lib/legal"
 import { Card } from "@/components/ui/card"
 import { DataCard, type DataCardProps } from "@/components/legal/data-card"
 import type { LegalSection } from "@/components/legal/legal-sections"
 import { LegalTable } from "@/components/legal/legal-table"
-import { LegalValue, LegalVendor } from "@/components/legal/legal-value"
+import { LegalEmail, LegalValue, LegalVendor } from "@/components/legal/legal-value"
 
 /*
  * The text of the privacy policy. Rules for editing it:
@@ -15,14 +14,7 @@ import { LegalValue, LegalVendor } from "@/components/legal/legal-value"
  *  - Section and card ids are public links (forms point to them), so don't rename them.
  */
 
-const email = legalText("privacy.email")
-const privacyEmail = email ? (
-  <a href={`mailto:${email}`}>
-    <LegalValue name="privacy.email" />
-  </a>
-) : (
-  <LegalValue name="privacy.email" />
-)
+const privacyEmail = <LegalEmail name="privacy.email" />
 
 const storedAndEmailed = (
   <>

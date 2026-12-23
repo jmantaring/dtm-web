@@ -1,14 +1,14 @@
 import type { ReactNode } from "react"
 
 import type { LegalKey } from "@/config/legal"
-import { isUnconfirmed, legalText, vendorPrivacyUrl } from "@/lib/legal"
+import { isUnconfirmed, legalText, vendorPrivacyUrl, type FactKey } from "@/lib/legal"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 /**
- * A fact from `config/legal.ts`. A missing value shows in brackets and an unapproved one gets a
- * dashed underline, until it's filled in or approved there.
+ * A fact from `config/legal.ts` or `config/terms.ts`. A missing value shows in brackets and an
+ * unapproved one gets a dashed underline, until it's filled in or approved there.
  */
-export function LegalValue({ name }: { name: LegalKey }) {
+export function LegalValue({ name }: { name: FactKey }) {
   const text = legalText(name)
   if (text === null) return <MissingMark>{name}</MissingMark>
   if (isUnconfirmed(name)) return <UnconfirmedMark>{text}</UnconfirmedMark>
@@ -26,11 +26,22 @@ export function LegalVendor({ name }: { name: LegalKey }) {
   )
 }
 
+/** An email address, linked so it opens a new message. */
+export function LegalEmail({ name }: { name: FactKey }) {
+  const address = legalText(name)
+  if (!address) return <LegalValue name={name} />
+  return (
+    <a href={`mailto:${address}`}>
+      <LegalValue name={name} />
+    </a>
+  )
+}
+
 /**
- * Explains the marks above. Remove it from /privacy when the policy is published. Sticks below the
+ * Explains the marks above. Remove it from a page when that page is published. Sticks below the
  * site header (3.5rem once scrolled). Keep it to one line, or it covers headings that links jump to.
  */
-export function PrivacyDraftBanner() {
+export function LegalDraftBanner() {
   return (
     <Alert
       role="note"

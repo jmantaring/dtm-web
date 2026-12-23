@@ -7,7 +7,7 @@ import {
 } from "@phosphor-icons/react/ssr"
 
 import { siteConfig } from "@/config/site"
-import { Badge } from "@/components/ui/badge"
+import { PageHero } from "@/components/layout/page-hero"
 
 export const metadata: Metadata = {
   title: "About",
@@ -73,19 +73,11 @@ const results = [
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-        <Badge variant="outline" className="h-6 w-fit px-3 uppercase">
-          About us
-        </Badge>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          We turn too many choices into a few clear ones.
-        </h1>
-        <p className="max-w-2xl text-sm text-balance text-muted-foreground sm:text-base">
-          {siteConfig.name} designs, builds, and grows digital products that help people cut
-          through the noise and decide with confidence.
-        </p>
-      </section>
+      <PageHero
+        label="About us"
+        title="We turn too many choices into a few clear ones."
+        description={`${siteConfig.name} designs, builds, and grows digital products that help people cut through the noise and decide with confidence.`}
+      />
 
       {/* What we do */}
       <section className="border-t">

@@ -3,8 +3,8 @@ import Link from "next/link"
 
 import { siteConfig } from "@/config/site"
 import { buttonVariants } from "@/components/ui/button"
-import { LegalCta } from "@/components/legal/legal-cta"
-import { LegalHero } from "@/components/legal/legal-hero"
+import { PageCta } from "@/components/layout/page-cta"
+import { PageHero } from "@/components/layout/page-hero"
 import { LegalSections, type LegalSection } from "@/components/legal/legal-sections"
 import { LegalSummary } from "@/components/legal/legal-summary"
 
@@ -257,10 +257,11 @@ const sections: LegalSection[] = [
 export default function LicensePage() {
   return (
     <>
-      <LegalHero
+      <PageHero
+        label="Legal"
         title="Website Usage License"
         description={`The rules for visiting and using the ${siteConfig.name} website, in plain language first.`}
-        date={
+        meta={
           <>
             Last updated <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time>
           </>
@@ -271,18 +272,18 @@ export default function LicensePage() {
           no={{ title: "You can't", items: youCant }}
           footnote="This summary is for convenience. The sections below are the actual terms."
         />
-      </LegalHero>
+      </PageHero>
 
       <LegalSections sections={sections} />
 
-      <LegalCta
+      <PageCta
         title="Questions about this license?"
         description="Ask us, or request permission for a use it doesn't cover."
       >
         <Link href={siteConfig.contactHref} className={buttonVariants({ size: "lg" })}>
           Contact us
         </Link>
-      </LegalCta>
+      </PageCta>
     </>
   )
 }

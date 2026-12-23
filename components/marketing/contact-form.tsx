@@ -5,6 +5,7 @@ import { Controller, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CheckCircleIcon, CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react"
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -203,20 +204,13 @@ export function ContactForm({ notice }: { notice?: ReactNode }) {
       </FieldGroup>
 
       {serverError && (
-        <div
-          ref={errorRef}
-          tabIndex={-1}
-          role="alert"
-          className="flex gap-3 border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive outline-none"
-        >
-          <WarningCircleIcon className="mt-0.5 size-5 shrink-0" aria-hidden />
-          <div className="flex flex-col gap-1">
-            <p className="font-semibold">We couldn&apos;t send your message.</p>
-            <p>
-              {serverError.message} Your message hasn&apos;t been lost, so you can try again.
-            </p>
-          </div>
-        </div>
+        <Alert ref={errorRef} tabIndex={-1} variant="destructive" className="outline-none">
+          <WarningCircleIcon aria-hidden />
+          <AlertTitle>We couldn&apos;t send your message.</AlertTitle>
+          <AlertDescription>
+            {serverError.message} Your message hasn&apos;t been lost, so you can try again.
+          </AlertDescription>
+        </Alert>
       )}
 
       {notice}

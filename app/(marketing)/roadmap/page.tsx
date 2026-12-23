@@ -9,8 +9,9 @@ import {
   roadmapStartedAt,
   roadmapUpdatedAt,
 } from "@/config/roadmap"
-import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+import { PageCta } from "@/components/layout/page-cta"
+import { PageHero } from "@/components/layout/page-hero"
 import { RoadmapTimeline } from "@/components/roadmap/roadmap-timeline"
 
 export const metadata: Metadata = {
@@ -24,21 +25,19 @@ export default function RoadmapPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-        <Badge variant="outline" className="h-6 w-fit px-3 uppercase">
-          Our roadmap
-        </Badge>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          Where {product.name} is headed
-        </h1>
-        <p className="max-w-2xl text-sm text-balance text-muted-foreground sm:text-base">
-          {product.summary}{" "}
-          <Link href="/" className="underline underline-offset-4 hover:text-foreground">
-            Learn more
-          </Link>
-          .
-        </p>
+      <PageHero
+        label="Our roadmap"
+        title={`Where ${product.name} is headed`}
+        description={
+          <>
+            {product.summary}{" "}
+            <Link href="/" className="underline underline-offset-4 hover:text-foreground">
+              Learn more
+            </Link>
+            .
+          </>
+        }
+      >
         <dl className="flex flex-wrap gap-x-8 gap-y-3 border-t pt-6 text-sm">
           <div className="flex flex-col gap-1">
             <dt className="text-xs uppercase text-muted-foreground">Started</dt>
@@ -65,7 +64,7 @@ export default function RoadmapPage() {
           Future dates are our best estimates, not promises. Things can shift as we learn from
           testing, and we update this page every month so you always know where we are.
         </p>
-      </section>
+      </PageHero>
 
       {/* Timeline */}
       <section className="border-t">
@@ -76,29 +75,18 @@ export default function RoadmapPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t bg-muted/40">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-end md:justify-between">
-          <div className="flex max-w-2xl flex-col gap-2">
-            <p className="text-xs uppercase text-muted-foreground">Get involved</p>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Help shape what&apos;s next
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Join early access to try {product.name} as we build it, or tell us what you&apos;d
-              want it to do for you.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/#waitlist" className={buttonVariants({ size: "lg" })}>
-              Join early access
-            </Link>
-            <Link href="/contact" className={buttonVariants({ variant: "outline", size: "lg" })}>
-              Share feedback
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageCta
+        label="Get involved"
+        title="Help shape what's next"
+        description={`Join early access to try ${product.name} as we build it, or tell us what you'd want it to do for you.`}
+      >
+        <Link href="/#waitlist" className={buttonVariants({ size: "lg" })}>
+          Join early access
+        </Link>
+        <Link href="/contact" className={buttonVariants({ variant: "outline", size: "lg" })}>
+          Share feedback
+        </Link>
+      </PageCta>
     </>
   )
 }

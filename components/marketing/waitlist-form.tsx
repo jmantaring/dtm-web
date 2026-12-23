@@ -5,6 +5,7 @@ import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react"
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -107,17 +108,11 @@ export function WaitlistForm({ notice }: { notice?: ReactNode }) {
       />
 
       {serverError && (
-        <div
-          id={serverErrorId}
-          role="alert"
-          className="flex items-start gap-2 border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive"
-        >
-          <WarningCircleIcon className="mt-px size-4 shrink-0" aria-hidden />
-          <p>
-            <span className="font-semibold">We couldn&apos;t add you to the list.</span>{" "}
-            {serverError.message}
-          </p>
-        </div>
+        <Alert id={serverErrorId} variant="destructive">
+          <WarningCircleIcon aria-hidden />
+          <AlertTitle>We couldn&apos;t add you to the list.</AlertTitle>
+          <AlertDescription>{serverError.message}</AlertDescription>
+        </Alert>
       )}
 
       {notice}

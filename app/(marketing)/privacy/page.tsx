@@ -3,8 +3,8 @@ import type { Metadata } from "next"
 import { legal } from "@/config/legal"
 import { siteConfig } from "@/config/site"
 import { buttonVariants } from "@/components/ui/button"
-import { LegalCta } from "@/components/legal/legal-cta"
-import { LegalHero } from "@/components/legal/legal-hero"
+import { PageCta } from "@/components/layout/page-cta"
+import { PageHero } from "@/components/layout/page-hero"
 import { LegalSections } from "@/components/legal/legal-sections"
 import { LegalSummary } from "@/components/legal/legal-summary"
 import { LegalValue, PrivacyDraftBanner } from "@/components/legal/legal-value"
@@ -48,10 +48,11 @@ export default function PrivacyPage() {
     <>
       <PrivacyDraftBanner />
 
-      <LegalHero
+      <PageHero
+        label="Legal"
         title="Privacy Policy"
         description="What we collect, why we need it, and how to see or delete it."
-        date={
+        meta={
           <>
             Effective and last updated{" "}
             <time dateTime={legal.policy.effectiveDate}>
@@ -71,16 +72,16 @@ export default function PrivacyPage() {
           no={{ title: "What we don't do", items: weDont }}
           footnote="This summary is a guide. The sections below are the full policy."
         />
-      </LegalHero>
+      </PageHero>
 
       <LegalSections sections={privacySections} />
 
-      <LegalCta
+      <PageCta
         title="Want to see or delete your information?"
         description="It's free, and you don't need an account."
       >
         {requestLink}
-      </LegalCta>
+      </PageCta>
     </>
   )
 }

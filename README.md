@@ -166,7 +166,7 @@ assets/
 components/
   ui/                   shadcn/ui components, managed by the CLI (avoid hand-editing)
   brand/                Logo component
-  layout/               Parts shared by any page: SiteShell, header, mobile nav, theme toggle, footer, table of contents
+  layout/               Parts shared by any page: SiteShell, header, mobile nav, theme toggle, footer, page hero, closing band, table of contents
   legal/                Shared parts of the legal pages (License and Privacy)
   marketing/            Components used by marketing pages
   providers/            Client-side context providers

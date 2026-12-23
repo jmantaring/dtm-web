@@ -170,7 +170,6 @@ components/
   legal/                Shared parts of the legal pages (License and Privacy)
   marketing/            Components used by marketing pages
   providers/            Client-side context providers
-docs/                   Plans and research (drafts, not part of the site)
 config/
   site.ts               Site name, description, header and footer links
   legal.ts              Facts shown on the privacy policy, and which ones still need approval
@@ -205,7 +204,7 @@ To publish it:
 1. Replace each `null` in `config/legal.ts` with a real value. The comment above each field says what it's for.
 2. Approve the suggested values: delete a line from `unconfirmed` once someone has confirmed it. The mark on the page goes away.
 3. Remove the text about any feature that hasn't launched yet.
-4. Finish the checklist in `docs/PRIVACY-PAGE.draft.md`. It covers promises that code can't check, such as deleting old data on time.
+4. Check the promises that code can't, such as deleting old data on time and reading the privacy inbox, and have a lawyer review the wording.
 5. In `app/(marketing)/privacy/page.tsx`, remove the draft banner, "(draft)" from the title, and `robots`.
 
 ## UI components (shadcn/ui)

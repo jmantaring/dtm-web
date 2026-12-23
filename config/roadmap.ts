@@ -13,7 +13,7 @@ export type RoadmapPhase = {
 
 export const roadmapStartedAt = "Sep 2026"
 /** ISO date. Bump this every time the roadmap below changes. */
-export const roadmapUpdatedAt = "2026-11-28"
+export const roadmapUpdatedAt = "2026-12-24"
 
 // Set `status` by hand: exactly one phase should be "current". It drives the
 // "We are here" marker on the roadmap page and the teaser on the home page.
@@ -71,10 +71,9 @@ export const roadmap: RoadmapPhase[] = [
     title: "Early access",
     when: "Q3 2027",
     status: "later",
-    summary: "Opening up to the waitlist and connecting the tools you already use.",
+    summary: "Opening up to the waitlist, a group at a time.",
     items: [
       { label: "Waitlist invites, sent in waves", status: "planned" },
-      { label: "Connect Google Drive and Notion", status: "planned" },
       { label: "Custom cue rules", status: "planned" },
     ],
   },

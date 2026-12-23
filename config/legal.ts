@@ -6,7 +6,6 @@
  *  - Fill in the missing ones (null): company.mailingAddress now, vendors.ai before the app launches.
  *  - Verify every value listed in `unconfirmed` below. They are suggestions, not confirmed facts.
  *    Once one is verified, delete its line there.
- * The reason for each value is in docs/PRIVACY-PAGE.draft.md, under "Default values".
  */
 export const legal = {
   /** Who runs the site. Shown under "What this covers" and "Contact". */
